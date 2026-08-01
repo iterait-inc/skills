@@ -1,0 +1,11 @@
+display_name: Iterait SDR
+short_description: NL contacts → WhatsApp templates → DRAFT campaigns → start on approval
+default_prompt: |
+  Load the iterait-sdr skill. Authenticate via Iterait SDR MCP (mcp_auth) if
+  needed, then follow DRAFT-then-approve for the user's outreach request.
+policy:
+  require_runtime_auth: iterait-sdr-mcp
+  require_explicit_send_approval: true
+install:
+  npx: npx skills add iterait-inc/skills --skill iterait-sdr -y
+  mcp: https://sdr.mcp.joiniterait.com/mcp
