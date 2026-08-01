@@ -1,27 +1,37 @@
-# Install — iterait-sdr
+# Install — iterait-sdr (PRIVATE — pre-audit)
 
-## 1) Skill (public GitHub)
+**Do not distribute publicly until a security audit is complete.**
+
+The skill pack lives in the **private** GitHub repo `iterait-inc/skills`.
+
+## 1) Skill (private GitHub)
 
 ```bash
+gh auth status   # must have access to iterait-inc/skills
 npx skills add iterait-inc/skills --skill iterait-sdr \
   -a claude-code -a cursor -a codex -y
 ```
 
-Anyone can install. Product actions still require an Iterait account.
+Requires org membership / repo access. Product actions still require an Iterait
+account.
 
-## 2) SDR MCP
+## 2) SDR MCP (locked down)
 
-Add the Iterait SDR MCP server to your agent:
+Until audit, Cloud Run `sdr-mcp` is **not** anonymously invokable
+(`--no-allow-unauthenticated`). The public hostname mapping for
+`sdr.mcp.joiniterait.com` is removed.
 
 | Field | Value |
 |---|---|
-| URL (canonical) | `https://sdr.mcp.joiniterait.com/mcp` |
-| URL (Cloud Run) | `https://sdr-mcp-524020756893.us-central1.run.app/mcp` |
-| Auth | Iterait login (`mcp_auth` / browser sign-in) |
+| Service | `sdr-mcp` (project `welth-sdk-c4400`, `us-central1`) |
+| URL (IAM) | `https://sdr-mcp-524020756893.us-central1.run.app/mcp` |
+| Auth | GCP IAM to reach the service + Iterait login for tools |
 
-Use the Cloud Run URL until the `sdr.mcp` DNS CNAME (`ghs.googlehosted.com`) is live.
+Staff testing: grant yourself `roles/run.invoker` on `sdr-mcp`, then pass a
+Google identity token to the MCP host **and** complete Iterait SDR login for
+tool scopes.
 
-### Cursor example (`mcp.json`)
+### Cursor example (staff only)
 
 ```json
 {
@@ -33,11 +43,9 @@ Use the Cloud Run URL until the `sdr.mcp` DNS CNAME (`ghs.googlehosted.com`) is 
 }
 ```
 
-On first use, complete Iterait authentication when the agent prompts for
-`mcp_auth`. Keys are org-scoped; campaigns and contacts stay in your organization.
+## 3) After security audit
 
-## 3) Verify
-
-1. Skill appears under your agent skills as `iterait-sdr`.
-2. MCP tools list includes `contacts_search`, `templates_create`, `campaigns_create_draft`, `campaigns_start`, `campaigns_results`.
-3. Unauthenticated calls fail closed until login completes.
+1. Re-open distribution only with explicit approval.
+2. Restore Cloud Run `--allow-unauthenticated` (app-layer auth) if intended.
+3. Re-create domain mapping + DNS for `sdr.mcp.joiniterait.com` if intended.
+4. Optionally flip `iterait-inc/skills` visibility back to public.

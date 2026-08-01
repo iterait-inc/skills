@@ -1,19 +1,23 @@
-# Iterait Skills
+# Iterait Skills (PRIVATE — pre-audit)
 
-Public [Agent Skills](https://agentskills.io) for Iterait products. Install with
-[`npx skills`](https://www.npmjs.com/package/skills). Runtime actions require an
-**Iterait account** and the matching MCP server.
+**Status:** private / staff-only until a security audit completes. Do **not**
+advertise or distribute publicly.
+
+Private [Agent Skills](https://agentskills.io) for Iterait products. Install
+requires GitHub access to `iterait-inc/skills` (`gh auth` with `repo` scope).
+Runtime actions require an **Iterait account** and the matching MCP server.
 
 ## Skills
 
 | Skill | Install | Runtime |
 |---|---|---|
-| [`iterait-sdr`](./iterait-sdr) | `npx skills add iterait-inc/skills --skill iterait-sdr` | [SDR MCP](https://sdr.mcp.joiniterait.com/mcp) |
+| [`iterait-sdr`](./iterait-sdr) | `npx skills add iterait-inc/skills --skill iterait-sdr` (private repo) | SDR MCP (IAM-locked until audit) |
 
-## Quick start
+## Staff install
 
 ```bash
+gh auth status   # needs access to iterait-inc/skills
 npx skills add iterait-inc/skills --skill iterait-sdr -a claude-code -a cursor -a codex -y
 ```
 
-Then connect the SDR MCP in your agent (see [iterait-sdr/INSTALL.md](./iterait-sdr/INSTALL.md)) and sign in with your Iterait account when prompted.
+See [iterait-sdr/INSTALL.md](./iterait-sdr/INSTALL.md).

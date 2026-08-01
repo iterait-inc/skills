@@ -5,17 +5,22 @@ description: >-
   contacts, create message templates, create DRAFT campaigns, start only after
   explicit approval, and read campaign results. Requires Iterait account auth via
   SDR MCP (mcp_auth). Not for Mutualista collections or Gol betting ops.
-compatibility: Requires Iterait SDR MCP (sdr.mcp.joiniterait.com) and an Iterait account.
+compatibility: >-
+  PRIVATE pre-audit. Requires access to private iterait-inc/skills, IAM-locked
+  SDR MCP, and an Iterait account.
 metadata:
   open-standard: agent-skills
   harnesses: [claude-code, codex, cursor]
-  mcp: https://sdr.mcp.joiniterait.com/mcp
+  distribution: private-pre-audit
+  mcp: https://sdr-mcp-524020756893.us-central1.run.app/mcp
 ---
 
-# Iterait SDR
+# Iterait SDR (PRIVATE — pre-audit)
 
-Public skill for **Claude Code**, **Codex**, and **Cursor**. All product actions
-go through the **Iterait SDR MCP**. Do not invent database, Firebase, or
+**Staff-only until security audit.** Not for public distribution.
+
+Skill for **Claude Code**, **Codex**, and **Cursor**. All product actions go
+through the **Iterait SDR MCP**. Do not invent database, Firebase, or
 infrastructure steps.
 
 ## When to load
@@ -30,7 +35,7 @@ infrastructure steps.
 
 Before any tool use:
 
-1. Ensure the SDR MCP is connected (`https://sdr.mcp.joiniterait.com/mcp`).
+1. Ensure the SDR MCP is connected (IAM-locked Cloud Run URL; see INSTALL.md).
 2. If tools return unauthorized / `needsAuth`, ask the user to complete
    **mcp_auth** / Iterait login, then **wait**.
 3. Do not proceed until auth succeeds.
