@@ -17,19 +17,19 @@ account.
 
 ## 2) SDR MCP (locked down)
 
-Until audit, Cloud Run `sdr-mcp` is **not** anonymously invokable
-(`--no-allow-unauthenticated`). The public hostname mapping for
-`sdr.mcp.joiniterait.com` is removed.
+Until audit, Cloud Run `sdr-mcp` is locked:
+
+- `--ingress=internal` (not reachable from the public internet)
+- `--no-allow-unauthenticated` / no `allUsers` invoker
+- `sdr.mcp.joiniterait.com` domain mapping removed
 
 | Field | Value |
 |---|---|
 | Service | `sdr-mcp` (project `welth-sdk-c4400`, `us-central1`) |
-| URL (IAM) | `https://sdr-mcp-524020756893.us-central1.run.app/mcp` |
-| Auth | GCP IAM to reach the service + Iterait login for tools |
+| Access | VPC / internal only until audit |
 
-Staff testing: grant yourself `roles/run.invoker` on `sdr-mcp`, then pass a
-Google identity token to the MCP host **and** complete Iterait SDR login for
-tool scopes.
+Staff testing: use VPC/internal path or temporarily raise ingress only in a
+controlled environment, then complete Iterait SDR login for tool scopes.
 
 ### Cursor example (staff only)
 
