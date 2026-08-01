@@ -15,8 +15,11 @@ Add the Iterait SDR MCP server to your agent:
 
 | Field | Value |
 |---|---|
-| URL | `https://sdr.mcp.joiniterait.com/mcp` |
+| URL (canonical) | `https://sdr.mcp.joiniterait.com/mcp` |
+| URL (Cloud Run) | `https://sdr-mcp-524020756893.us-central1.run.app/mcp` |
 | Auth | Iterait login (`mcp_auth` / browser sign-in) |
+
+Use the Cloud Run URL until the `sdr.mcp` DNS CNAME (`ghs.googlehosted.com`) is live.
 
 ### Cursor example (`mcp.json`)
 
@@ -24,7 +27,7 @@ Add the Iterait SDR MCP server to your agent:
 {
   "mcpServers": {
     "iterait-sdr": {
-      "url": "https://sdr.mcp.joiniterait.com/mcp"
+      "url": "https://sdr-mcp-524020756893.us-central1.run.app/mcp"
     }
   }
 }
