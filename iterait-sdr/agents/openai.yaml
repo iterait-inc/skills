@@ -4,11 +4,10 @@ default_prompt: |
   Load the iterait-sdr skill. Authenticate via Iterait SDR MCP (mcp_auth) if
   needed, then follow DRAFT-then-approve for the user's outreach request.
 policy:
-  distribution: private-pre-audit
+  distribution: public
   require_runtime_auth: iterait-sdr-mcp
   require_explicit_send_approval: true
 install:
   npx: npx skills add iterait-inc/skills --skill iterait-sdr -y
-  requires: private GitHub access to iterait-inc/skills
-  mcp: https://sdr-mcp-524020756893.us-central1.run.app/mcp
-  mcp_note: IAM-locked until security audit
+  mcp: https://sdr.mcp.joiniterait.com/mcp
+  oauth_client_id: iterait-sdr-codex

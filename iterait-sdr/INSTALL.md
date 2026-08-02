@@ -1,51 +1,49 @@
-# Install — iterait-sdr (PRIVATE — pre-audit)
+# Install — iterait-sdr
 
-**Do not distribute publicly until a security audit is complete.**
-
-The skill pack lives in the **private** GitHub repo `iterait-inc/skills`.
-
-## 1) Skill (private GitHub)
+## 1) Skill
 
 ```bash
-gh auth status   # must have access to iterait-inc/skills
 npx skills add iterait-inc/skills --skill iterait-sdr \
   -a claude-code -a cursor -a codex -y
 ```
 
-Requires org membership / repo access. Product actions still require an Iterait
-account.
+The skill is public. Product actions still require an Iterait account and
+explicit organization-administrator authorization.
 
-## 2) SDR MCP (locked down)
-
-Until audit, Cloud Run `sdr-mcp` is locked:
-
-- `--ingress=internal` (not reachable from the public internet)
-- `--no-allow-unauthenticated` / no `allUsers` invoker
-- `sdr.mcp.joiniterait.com` domain mapping removed
+## 2) SDR MCP
 
 | Field | Value |
 |---|---|
-| Service | `sdr-mcp` (project `welth-sdk-c4400`, `us-central1`) |
-| Access | VPC / internal only until audit |
+| URL | `https://sdr.mcp.joiniterait.com/mcp` |
+| Auth | OAuth PKCE + Iterait browser sign-in |
 
-Staff testing: use VPC/internal path or temporarily raise ingress only in a
-controlled environment, then complete Iterait SDR login for tool scopes.
+### Codex
 
-### Cursor example (staff only)
+```bash
+codex mcp add iterait-sdr \
+  --url https://sdr.mcp.joiniterait.com/mcp \
+  --oauth-client-id iterait-sdr-codex
+codex mcp login iterait-sdr
+```
+
+Restart Codex after adding the server.
+
+### Cursor
 
 ```json
 {
   "mcpServers": {
     "iterait-sdr": {
-      "url": "https://sdr-mcp-524020756893.us-central1.run.app/mcp"
+      "url": "https://sdr.mcp.joiniterait.com/mcp"
     }
   }
 }
 ```
 
-## 3) After security audit
+## 3) Verify
 
-1. Re-open distribution only with explicit approval.
-2. Restore Cloud Run `--allow-unauthenticated` (app-layer auth) if intended.
-3. Re-create domain mapping + DNS for `sdr.mcp.joiniterait.com` if intended.
-4. Optionally flip `iterait-inc/skills` visibility back to public.
+1. The skill appears as `iterait-sdr`.
+2. The MCP exposes contacts, templates, DRAFT campaign, browser approval, start,
+   and results tools.
+3. Unauthenticated calls return `401` with OAuth resource metadata.
+4. Starting a real send still requires the separate single-use browser approval.

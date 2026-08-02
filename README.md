@@ -1,23 +1,28 @@
-# Iterait Skills (PRIVATE — pre-audit)
+# Iterait Skills
 
-**Status:** private / staff-only until a security audit completes. Do **not**
-advertise or distribute publicly.
-
-Private [Agent Skills](https://agentskills.io) for Iterait products. Install
-requires GitHub access to `iterait-inc/skills` (`gh auth` with `repo` scope).
-Runtime actions require an **Iterait account** and the matching MCP server.
+Public [Agent Skills](https://agentskills.io) for Iterait products. Skill
+instructions are public; product actions still require an Iterait account and
+authorization through the corresponding MCP server.
 
 ## Skills
 
 | Skill | Install | Runtime |
 |---|---|---|
-| [`iterait-sdr`](./iterait-sdr) | `npx skills add iterait-inc/skills --skill iterait-sdr` (private repo) | SDR MCP (IAM-locked until audit) |
+| [`iterait-sdr`](./iterait-sdr) | `npx skills add iterait-inc/skills --skill iterait-sdr` | [Iterait SDR MCP](https://sdr.mcp.joiniterait.com/mcp) |
 
-## Staff install
+## Install
 
 ```bash
-gh auth status   # needs access to iterait-inc/skills
-npx skills add iterait-inc/skills --skill iterait-sdr -a claude-code -a cursor -a codex -y
+npx skills add iterait-inc/skills --skill iterait-sdr \
+  -a claude-code -a cursor -a codex -y
 ```
 
-See [iterait-sdr/INSTALL.md](./iterait-sdr/INSTALL.md).
+See [iterait-sdr/INSTALL.md](./iterait-sdr/INSTALL.md) for MCP and OAuth setup.
+
+## Safety model
+
+- Tenant scope comes from the signed-in Iterait account.
+- Campaigns are created as DRAFTs.
+- A real send requires explicit user intent plus a separate, single-use browser
+  approval bound to the exact campaign state.
+- Browser-approved credentials are revocable and expire automatically.

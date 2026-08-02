@@ -5,19 +5,15 @@ description: >-
   contacts, create message templates, create DRAFT campaigns, start only after
   explicit approval, and read campaign results. Requires Iterait account auth via
   SDR MCP (mcp_auth). Not for Mutualista collections or Gol betting ops.
-compatibility: >-
-  PRIVATE pre-audit. Requires access to private iterait-inc/skills, IAM-locked
-  SDR MCP, and an Iterait account.
+compatibility: Requires Iterait SDR MCP (sdr.mcp.joiniterait.com) and an Iterait account.
 metadata:
   open-standard: agent-skills
   harnesses: [claude-code, codex, cursor]
-  distribution: private-pre-audit
-  mcp: https://sdr-mcp-524020756893.us-central1.run.app/mcp
+  distribution: public
+  mcp: https://sdr.mcp.joiniterait.com/mcp
 ---
 
-# Iterait SDR (PRIVATE — pre-audit)
-
-**Staff-only until security audit.** Not for public distribution.
+# Iterait SDR
 
 Skill for **Claude Code**, **Codex**, and **Cursor**. All product actions go
 through the **Iterait SDR MCP**. Do not invent database, Firebase, or
@@ -35,10 +31,12 @@ infrastructure steps.
 
 Before any tool use:
 
-1. Ensure the SDR MCP is connected (IAM-locked Cloud Run URL; see INSTALL.md).
+1. Ensure the SDR MCP is connected (`https://sdr.mcp.joiniterait.com/mcp`).
 2. If tools return unauthorized / `needsAuth`, ask the user to complete
    **mcp_auth** / Iterait login, then **wait**.
-3. Do not proceed until auth succeeds.
+3. The browser flow requires explicit organization-admin approval and issues a
+   revocable 30-day credential. Never ask the user to paste or expose the token.
+4. Do not proceed until auth succeeds.
 
 ## Workflow (in order)
 
@@ -47,13 +45,19 @@ Before any tool use:
 3. **`templates_list` or `templates_create`** — pick or create an approved-ready template.
 4. **Preview** — show eligible count, selected count, template preview, masked samples. Ask to create DRAFT.
 5. **`campaigns_create_draft` + `campaigns_set_recipients`** — only after approve-to-create.
-6. **Start** — only when the user clearly says to start/send; call `campaigns_start` with `confirm=true`.
-7. **`campaigns_results`** — when they ask for performance.
+6. **Request send approval** — only when the user clearly says to start/send; call
+   `campaigns_request_start_approval`, show its `verification_url`, and wait for
+   the user to approve the exact draft in Iterait.
+7. **Start** — after the user confirms browser approval, call `campaigns_start`
+   with the returned `approval_id` and `confirm=true`. A changed draft requires a
+   new approval; never substitute or reuse an approval id.
+8. **`campaigns_results`** — when they ask for performance.
 
 ## Guardrails
 
 - Org scope comes from the signed-in Iterait account — never override tenant.
-- DRAFT by default; never start without explicit in-session approval + `confirm=true`.
+- DRAFT by default; never start without explicit in-session approval, a matching
+  browser approval for the exact draft, and `confirm=true`.
 - Minimize PII in chat (counts, campaign ids, masked phones).
 - Not for collections (Mutualista) or Gol product ops.
 
