@@ -28,6 +28,16 @@ codex mcp login iterait-sdr
 
 Restart Codex after adding the server.
 
+### Claude Code
+
+```bash
+claude mcp add --transport http iterait-sdr \
+  https://sdr.mcp.joiniterait.com/mcp
+```
+
+Claude registers a public OAuth client dynamically. Choose **Authenticate** and
+complete the Iterait browser approval when prompted.
+
 ### Cursor
 
 ```json
@@ -43,7 +53,7 @@ Restart Codex after adding the server.
 ## 3) Verify
 
 1. The skill appears as `iterait-sdr`.
-2. The MCP exposes contacts, templates, DRAFT campaign, browser approval, start,
-   and results tools.
+2. The MCP exposes prospect discovery/materialization, contacts, templates,
+   DRAFT campaign, browser approval, start, and results tools.
 3. Unauthenticated calls return `401` with OAuth resource metadata.
 4. Starting a real send still requires the separate single-use browser approval.

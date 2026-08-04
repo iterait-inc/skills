@@ -22,6 +22,8 @@ See [iterait-sdr/INSTALL.md](./iterait-sdr/INSTALL.md) for MCP and OAuth setup.
 ## Safety model
 
 - Tenant scope comes from the signed-in Iterait account.
+- Unlocking net-new shared-pool prospects requires explicit approval and may
+  consume contact-pull credits.
 - Campaigns are created as DRAFTs.
 - A real send requires explicit user intent plus a separate, single-use browser
   approval bound to the exact campaign state.
