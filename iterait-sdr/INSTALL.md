@@ -38,6 +38,18 @@ claude mcp add --transport http iterait-sdr \
 Claude registers a public OAuth client dynamically. Choose **Authenticate** and
 complete the Iterait browser approval when prompted.
 
+### Claude and Cowork
+
+In **Customize → Connectors**, add a custom web connector with:
+
+```text
+https://sdr.mcp.joiniterait.com/mcp
+```
+
+Leave the advanced OAuth Client ID and Client Secret fields empty. Claude
+registers a public OAuth client dynamically and uses its hosted callback. Choose
+**Connect** and complete the Iterait browser approval when prompted.
+
 ### Cursor
 
 ```json
@@ -54,6 +66,7 @@ complete the Iterait browser approval when prompted.
 
 1. The skill appears as `iterait-sdr`.
 2. The MCP exposes prospect discovery/materialization, contacts, templates,
-   DRAFT campaign, browser approval, start, and results tools.
+   DRAFT campaign, credit-charging conversation analysis, browser approval, start, and
+   results tools.
 3. Unauthenticated calls return `401` with OAuth resource metadata.
 4. Starting a real send still requires the separate single-use browser approval.

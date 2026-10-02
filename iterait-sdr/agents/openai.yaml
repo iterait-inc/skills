@@ -1,9 +1,10 @@
 display_name: Iterait SDR
-short_description: NL prospects → WhatsApp templates → DRAFT campaigns → approved send
+short_description: Prospect, analyze, and run approval-gated WhatsApp SDR campaigns
 default_prompt: |
   Load the iterait-sdr skill. Authenticate via Iterait SDR MCP (mcp_auth) if
   needed, then follow prospect-unlock approval and DRAFT-then-send approval for
-  the user's outreach request.
+  outreach. Use the free candidate preview before credit-charging conversation
+  analysis, and use the durable job for campaign-wide requests.
 policy:
   distribution: public
   require_runtime_auth: iterait-sdr-mcp
