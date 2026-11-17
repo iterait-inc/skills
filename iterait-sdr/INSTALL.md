@@ -62,7 +62,30 @@ registers a public OAuth client dynamically and uses its hosted callback. Choose
 }
 ```
 
-## 3) Verify
+## 3) Local prospecting tools (optional)
+
+The OpenStreetMap search needs only Node 18.3 or later:
+
+```bash
+node scripts/osm_search.mjs --place "Quito, Ecuador" --tag amenity=cafe --limit 5
+```
+
+LinkedIn also needs Google Chrome and one package, installed outside the skill:
+
+```bash
+npm install --prefix ~/.iterait-sdr playwright-core@1
+```
+
+```bash
+node scripts/linkedin.mjs login
+```
+
+Sign in to LinkedIn yourself in the Chrome window that opens. The skill never
+asks for or stores your password. The signed-in session stays in
+`~/.iterait-sdr/linkedin-profile/`; delete that folder to sign out. Read `references/linkedin.md` for the account
+risk before you use it.
+
+## 4) Verify
 
 1. The skill appears as `iterait-sdr`.
 2. The MCP exposes prospect discovery/materialization, contacts, templates,

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>Juana Pérez | LinkedIn</title></head>
+<body>
+<main>
+  <section>
+    <h1>Juana Pérez</h1>
+    <span>· 3er</span>
+    <div>Gerente Comercial en Ejemplo S.A.</div>
+    <span>Guayaquil, Ecuador</span>
+    <div>
+      <button id="message">Enviar mensaje</button>
+      <button id="more" aria-label="Más acciones">Más</button>
+      <div id="menu" hidden>
+        <div id="connect" role="button" tabindex="0" aria-label="Invitar a Juana Pérez a conectar">Conectar</div>
+      </div>
+    </div>
+  </section>
+</main>
+<aside><h2>Personas que quizá conozcas</h2><button id="decoy">Conectar</button></aside>
+<div id="invite" role="dialog" aria-label="Invitar a Juana Pérez" hidden>
+  <button id="add-note">Añadir una nota</button>
+  <button id="send-bare">Enviar sin nota</button>
+  <textarea hidden></textarea>
+  <button id="send-invite" hidden>Enviar</button>
+</div>
+<div id="overlay" hidden>
+  <button id="close-overlay" aria-label="Cerrar tu conversación con Juana Pérez">x</button>
+  <form id="composer">
+    <div id="box" role="textbox" contenteditable="true" aria-label="Escribe un mensaje"></div>
+    <button type="submit">Enviar</button>
+  </form>
+</div>
+<script src="/profile.js"></script>
+</body>
+</html>

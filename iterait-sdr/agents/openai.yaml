@@ -1,5 +1,5 @@
 display_name: Iterait SDR
-short_description: Prospect, analyze, and run approval-gated WhatsApp SDR campaigns
+short_description: Prospect on Iterait, OpenStreetMap and LinkedIn, and run approval-gated WhatsApp SDR campaigns
 default_prompt: |
   Load the iterait-sdr skill. Authenticate via Iterait SDR MCP (mcp_auth) if
   needed, then follow prospect-unlock approval and DRAFT-then-send approval for

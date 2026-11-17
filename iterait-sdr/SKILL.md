@@ -5,9 +5,11 @@ description: >-
   prospect pool and organization contacts, create message templates, create DRAFT
   campaigns, analyze conversations into actionable suggestions, start only after
   explicit approval, read campaign results, configure Iterait agents, connect
-  WhatsApp numbers, inspect connection health, and manage agent routing.
-  Requires Iterait account auth via SDR MCP (mcp_auth). Not for Mutualista
-  collections or Gol betting ops.
+  WhatsApp numbers, inspect connection health, and manage agent routing. Also
+  finds prospects for free on OpenStreetMap and researches and contacts people
+  on LinkedIn from the user's own browser with per-batch approval. Iterait
+  actions require account auth via SDR MCP (mcp_auth). Not for debt-collection
+  or betting operations.
 metadata:
   open-standard: agent-skills
   harnesses: [claude-code, codex, cursor]
@@ -17,9 +19,13 @@ metadata:
 
 # Iterait SDR
 
-Skill for **Claude Code**, **Codex**, and **Cursor**. All product actions go
-through the **Iterait SDR MCP**. Do not invent database, Firebase, or
+Skill for **Claude Code**, **Codex**, and **Cursor**. All Iterait product
+actions go through the **Iterait SDR MCP**. Do not invent database, Firebase, or
 infrastructure steps.
+
+Two prospecting tools run on the user's machine instead and touch no Iterait
+data: [OpenStreetMap search](references/openstreetmap.md) and
+[LinkedIn](references/linkedin.md).
 
 ## When to load
 
@@ -32,10 +38,13 @@ infrastructure steps.
   and return customer-state-aware, evidence-linked suggestions
 - Create or update Iterait agents without implicitly assigning integrations
 - Connect, inspect, refresh, diagnose, route, or disconnect WhatsApp numbers
+- Find businesses by category and city for free on OpenStreetMap
+- Search people on LinkedIn, read profiles, and send approved connection
+  requests and messages from the user's own account
 
 ## Auth gate (required)
 
-Before any tool use:
+Before any SDR MCP tool use (the local prospecting tools need no Iterait auth):
 
 1. Ensure the SDR MCP is connected (`https://sdr.mcp.joiniterait.com/mcp`).
 2. If tools return unauthorized / `needsAuth`, ask the user to complete
@@ -144,6 +153,24 @@ Before any tool use:
 15. Explain that all outputs are suggestions. Never execute a suggestion without
     a separate explicit request and the appropriate approval-gated tool.
 
+## Local prospecting tools
+
+These are scripts in `scripts/`, run with Node 18.3 or later from the skill
+directory. They do not use the SDR MCP, credits or the Iterait prospect pool.
+
+- **OpenStreetMap search** (`scripts/osm_search.mjs`): free business search by
+  category and place. Use it when the shared pool has no coverage for the
+  audience, or the user wants a free list. Read
+  [references/openstreetmap.md](references/openstreetmap.md) first for the tag
+  table and the rules on using the results.
+- **LinkedIn** (`scripts/linkedin.mjs`): people search, profile reading, and
+  connection requests and messages through the user's own Chrome. Read
+  [references/linkedin.md](references/linkedin.md) before the first command.
+  It needs a computer with a screen, so it is not available in Claude Cowork.
+
+Leads from these tools are not Iterait contacts. WhatsApp campaigns still use
+organization contact ids only.
+
 **Deprecation:** `contact_source=kitchen_commerce` is a temporary food/hospitality preset only — sunset **2026-09-01**. Prefer NL like “restaurants in Guayaquil”. Never download/export Iterait pool contacts.
 
 ## Campaign lifecycle
@@ -195,7 +222,16 @@ normalized `status` values:
   opaque handles, not raw transcripts, direct customer identifiers, internal
   message ids, or the resolved prompt. Do not ask to move raw conversation data
   into Claude/Codex for local analysis.
-- Not for collections (Mutualista) or Gol product ops.
+- LinkedIn: tell the user once that automation breaks LinkedIn's terms and can
+  get the account restricted, and continue only on their go-ahead. Never ask
+  for, accept or type a LinkedIn password or verification code. Every send
+  batch is approved by the user's own click in the browser window; never click
+  it for them. Never raise or work around the script's daily limits, and stop
+  on any security check.
+- LinkedIn and OpenStreetMap results stay on the user's machine. Do not upload
+  them to Iterait or another service, and do not collect contact details from
+  LinkedIn profiles.
+- Not for debt-collection or betting operations.
 
 ## Install
 

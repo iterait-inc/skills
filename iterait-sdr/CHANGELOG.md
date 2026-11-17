@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.4.0 — 2026-11-16
+
+- Added `scripts/osm_search.mjs`: free prospect search on OpenStreetMap by
+  category and place, with phone, email and website when the map has them.
+  No Iterait account, credits or API key. See `references/openstreetmap.md`.
+- Added `scripts/linkedin.mjs`: LinkedIn people search and profile reading
+  through the user's own Chrome, plus connection requests and messages. The
+  user signs in by hand, approves every batch in the browser window, and the
+  script enforces fixed daily limits. Beta. See `references/linkedin.md`.
+- Both tools run on the user's machine and need Node 18.3 or later. LinkedIn also
+  needs Google Chrome and `playwright-core`, and does not run in Claude Cowork.
+
 ## 1.3.0 — 2026-09-11
 
 - `templates_create` now publishes a typed schema (name pattern, category

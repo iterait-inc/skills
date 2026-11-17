@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Jane Doe | LinkedIn</title></head>
+<body>
+<main>
+  <section>
+    <h1>Jane Doe</h1>
+    <span>· 2nd</span>
+    <div>Head of Sales at Acme</div>
+    <span>Quito, Ecuador</span>
+    <a href="#contact">Contact info</a>
+    <div>
+      <button id="connect" aria-label="Invite Jane Doe to connect">Connect</button>
+      <button id="message" aria-label="Message Jane Doe">Message</button>
+      <button aria-label="More actions">More</button>
+    </div>
+  </section>
+  <section><h2>About</h2><p>Sales leader.</p></section>
+</main>
+<aside><h2>People you may know</h2><button id="decoy">Connect</button></aside>
+<div id="invite" role="dialog" aria-label="Invite Jane Doe to connect" hidden>
+  <button id="add-note">Add a note</button>
+  <button id="send-bare">Send without a note</button>
+  <textarea id="custom-message" hidden></textarea>
+  <button id="send-invite" hidden>Send</button>
+</div>
+<div id="overlay" hidden>
+  <button id="close-overlay" aria-label="Close your conversation with Jane Doe">x</button>
+  <form id="composer">
+    <div id="box" role="textbox" contenteditable="true" aria-label="Write a message"></div>
+    <button type="submit">Send</button>
+  </form>
+</div>
+<script src="/profile.js"></script>
+</body>
+</html>
